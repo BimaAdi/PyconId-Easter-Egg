@@ -17,7 +17,7 @@ You may assume that each input would have exactly one solution, and you may not 
 			console.log("example 2: nums: [3, 2, 4] target: 6 output: [1, 2]");
 			console.log("example 3: nums: [3, 3] target: 6 output: [0, 1]");
 			console.log(
-				"to answer just call window.answerPy function and put your python function named it `def two_sums(numbers: list[int])`  there then print the answer. Here the example",
+				"to answer just call window.answerPy function and put your python function named it `def two_sums(numbers: list[int])`. Here the example",
 			);
 			console.log(`window.answerPy(\`
 import random
@@ -124,19 +124,31 @@ def two_sums(nums: list[int], target: int) -> list[int]:
 				];
 				pyodide.runPython(pythonCode);
 				const twoSumFn = pyodide.globals.get("two_sums");
-				const answers = twoSumTestCases.map(
-					(item) =>
-						twoSumFn(item.input.nums, item.input.target).toJs() ===
-						item.expectedOutput,
-				);
+				const answers = twoSumTestCases.map((item) => {
+					const result = twoSumFn(item.input.nums, item.input.target).toJs();
+					return (
+						Array.isArray(result) &&
+						result.length === item.expectedOutput.length &&
+						result.every((value, index) => value === item.expectedOutput[index])
+					);
+				});
 				const numCorrect = answers.reduce(
 					(prev, cur) => (cur === true ? prev + 1 : prev),
 					0,
 				);
+				const voucher = atob("UHl0aG9uTWFuaWFNYW50YXA=");
 				if (numCorrect === 10) {
-					return "Congrats your answer is correct here the voucher: A1B4CHHG";
+					console.log(
+						`Congrats your answer is correct here the voucher: ${voucher}`,
+					);
+					console.log(
+						"if the voucher not working it means the quota already full",
+					);
+					return;
 				}
-				return `You've got ${numCorrect}/10 [${answers.map((item) => (item ? "V" : "X")).join("|")}] Please try again`;
+				console.log(
+					`You've got ${numCorrect}/10 [${answers.map((item) => (item ? "V" : "X")).join("|")}] Please try again`,
+				);
 			};
 		};
 		asyncInit();

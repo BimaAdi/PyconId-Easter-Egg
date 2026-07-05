@@ -2,6 +2,6 @@ export {};
 
 declare global {
 	interface Window {
-		answerPy: (pythonCode: string) => string;
+		answerPy: (pythonCode: string) => void;
 	}
 }
