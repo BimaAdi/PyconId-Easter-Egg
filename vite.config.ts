@@ -14,4 +14,7 @@ export default defineConfig({
 		// react's vite plugin must come after start's vite plugin
 		viteReact(),
 	],
+	optimizeDeps: {
+		exclude: ["pyodide"],
+	},
 });
