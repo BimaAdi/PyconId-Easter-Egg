@@ -8,6 +8,7 @@
 		"build": "vite build",
 		"check": "biome check --write",
 		"start": "node .output/server/index.mjs",
+		"typecheck": "tsc --noEmit",
 		"preview": "vite preview"
 	},
 	"keywords": [],
