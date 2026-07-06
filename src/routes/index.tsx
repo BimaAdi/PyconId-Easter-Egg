@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
 function RouteComponent() {
 	useEffect(() => {
 		const asyncInit = async () => {
-			console.log("Want free Voucher? answer the code below using python");
+			console.log("Want a free Voucher? answer the code below using python");
 			console.log(`Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.
 
 You may assume that each input would have exactly one solution, and you may not use the same element twice. You must return the answer in order.`);
@@ -26,9 +26,14 @@ def two_sums(nums: list[int], target: int) -> list[int]:
   random.shuffle(nums)
   return [0, 1]
 \`)`);
+			console.log("You can also try run python code using window.tryPy()");
+			console.log("window.tryPy('print(1 + 1)')");
 			const pyodide = await loadPyodide({
-				indexURL: "https://cdn.jsdelivr.net/npm/pyodide@314.0.2",
+				indexURL: "/assets"
 			});
+			window.tryPy = (pythonCode: string) => {
+				pyodide.runPython(pythonCode);
+			};
 			window.answerPy = (pythonCode: string) => {
 				const twoSumTestCases = [
 					{

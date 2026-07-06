@@ -1,2 +1,4 @@
 node_modules/
+.output/
+.tanstack/
 opencode.json
