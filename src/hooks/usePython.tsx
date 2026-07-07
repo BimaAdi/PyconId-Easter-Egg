@@ -1,7 +1,7 @@
 import { loadPyodide } from "pyodide";
 import { useEffect } from "react";
 
-export function usePython() {
+export function usePython({ pyodideURL = undefined }: { pyodideURL?: string }) {
 	const VOUCHER = "UHl0aG9uTWFuaWFNYW50YXA=";
 	useEffect(() => {
 		const asyncInit = async () => {
@@ -26,7 +26,7 @@ def two_sums(nums: list[int], target: int) -> list[int]:
 			console.log("window.tryPy('print(1 + 1)')");
 
 			const pyodide = await loadPyodide({
-				indexURL: "/assets",
+				indexURL: pyodideURL,
 			});
 
 			window.tryPy = (pythonCode: string) => {
@@ -161,5 +161,5 @@ def two_sums(nums: list[int], target: int) -> list[int]:
 		};
 
 		asyncInit();
-	}, []);
+	}, [pyodideURL]);
 }

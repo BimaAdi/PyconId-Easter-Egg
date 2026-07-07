@@ -6,7 +6,7 @@ export const Route = createFileRoute("/")({
 });
 
 function RouteComponent() {
-	usePython();
+	usePython({ pyodideURL: "/assets" });
 
 	return <div>Hello "/"!</div>;
 }
